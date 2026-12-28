@@ -1,7 +1,7 @@
 {
   "name": "prompt-shield",
   "version": "1.0.0",
-  "description": "Ultra-fast zero-trust security & privacy proxy for LLM APIs. Strips leaked secrets, anonymizes PII, and blocks prompt injections in real time.",
+  "description": "Security and privacy proxy for LLM APIs: detects leaked secrets, anonymizes PII, and flags prompt injections before forwarding requests upstream.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
@@ -34,6 +34,12 @@
   ],
   "author": "Ahmed Ishtiaque Zarir <ahmedzarir07@gmail.com> (https://github.com/ImAhmedZarir)",
   "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "files": [
+    "dist"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ImAhmedZarir/prompt-shield.git"
