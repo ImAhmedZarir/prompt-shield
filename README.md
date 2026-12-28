@@ -201,12 +201,19 @@ node examples/live-demo.mjs
 
 ---
 
-## 📊 Performance Benchmarks
+## Performance
 
-* **Inspection Overhead**: `< 2.5ms` per standard prompt (measured on Node 22).
-* **Streaming Latency**: Zero-buffering pass-through for Server-Sent Events (SSE).
-* **Memory Footprint**: `< 35MB` resident set size under steady load.
-* **Concurrency**: Non-blocking asynchronous event loop handling over `10,000+` req/min.
+No benchmark script ships with this repository yet, so no latency,
+throughput, or memory figures are claimed here. The design goal is that
+inspection adds low single-digit-millisecond overhead per request; the
+checks are regex and entropy scans over the request text, with no network
+calls of their own.
+
+To measure on your own hardware, time `SecurityPipeline.analyze()` over
+representative payloads, or run the proxy against a local mock upstream
+(see `examples/live-demo.mjs`) and compare end-to-end latency with and
+without the proxy in the path. Record Node version, payload size, and
+percentiles (p50/p95) alongside any numbers you publish.
 
 ---
 
