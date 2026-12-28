@@ -178,15 +178,22 @@ PromptShield can be configured via `prompt-shield.config.json` or environment va
 
 ---
 
-## 🧪 Testing & Verification
+## Testing
 
-Run the comprehensive unit test suite:
+Tests live in `src/tests/security.test.ts` and run against the compiled
+output in `dist/`, so build first:
 
 ```bash
+npm install
+npm run build
 npm test
 ```
 
-Run the end-to-end live integration demo:
+`npm test` runs `node --test dist/tests/security.test.js` (Node's built-in
+test runner). CI runs lint, build, and tests on Node 20 and 22.
+
+The live integration demo also needs a build; it starts a mock upstream and
+the proxy locally:
 
 ```bash
 node examples/live-demo.mjs
